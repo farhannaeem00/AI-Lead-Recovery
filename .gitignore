@@ -15,3 +15,10 @@ htmlcov/
 *.log
 .DS_Store
 project.txt
+*.db
+*.sqlite
+*.sqlite3
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+backend/.pytest_cache/
