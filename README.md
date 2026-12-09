@@ -26,7 +26,7 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Edit `.env` locally with your PostgreSQL connection string, a strong unique JWT secret, and Gemini API key. Never share the actual `.env` file.
+Edit `.env` locally with your PostgreSQL connection string, a strong unique JWT secret, Gemini API key, and `FRONTEND_URL`. Set `FRONTEND_URL` to the exact frontend origin (or comma-separated origins) allowed to call the API; use `http://localhost:5173` for local development. Never share the actual `.env` file.
 
 Create the PostgreSQL database before migration, then run:
 
@@ -56,6 +56,10 @@ python -m pytest -q
 ```
 
 Tests use an isolated SQLite database and do not need production records. Before deploying, also run `python -m alembic check` against a development database and validate the migration path against a recent backup.
+
+## Frontend configuration
+
+The backend CORS allowlist is controlled by `FRONTEND_URL`. Set it to the exact frontend origin(s), separated by commas when multiple origins are required. Avoid wildcard origins when credentials are enabled. The Vite development server proxies `/api` to the local FastAPI server.
 
 ## Follow-up behavior
 - Scheduling and rescheduling update the lead's current follow-up fields.
